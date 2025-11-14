@@ -1,0 +1,57 @@
+{
+  "components": {
+    "schemas": {
+      "RegistrationPayload": {
+        "type": "object",
+        "description": "Required fields for user registration.",
+        "required": [
+          "email",
+          "role",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "User's unique email address."
+          },
+          "role": {
+            "type": "string",
+            "description": "User's role.",
+            "enum": [
+              "0",
+              "1",
+              "2",
+                "3",
+                "4",
+                "5"
+            ]
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "description": "User's password (min 8 characters)."
+          }
+        },
+        "example": {
+          "email": "jane.doe@example.com",
+          "role": "0",
+          "password": "StrongP@sswOrd123"
+        }
+      },
+      "UserResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique ID of the newly created user."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email of the created user."
+          }
+        }
+      }
+    }
+  }
+}
